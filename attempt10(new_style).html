@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Формула‑1</title>
+<!-- Подключение шрифта ff meta serif -->
+<link href="https://fonts.googleapis.com/css2?family=Fira+Meta+Serif&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Fira Meta Serif', serif;
+    background-color: #f2f2f2;
+  }
+
+  /* Отступы для различных устройств */
+  @media (max-width: 1024px) {
+    .content {
+      margin: 0 10%;
+    }
+  }
+  @media (max-width: 767px) {
+    .content {
+      margin: 0 5%;
+    }
+  }
+  @media (min-width: 1025px) {
+    .content{
+      margin: 0 20%;
+    }
+  }
+
+  /* Стиль секций */
+  section {
+    background-color: #ffffff;
+    padding: 10px 15px;
+    margin-top: 20px;
+    border-radius: 5px;
+  }
+
+  h2 {
+    margin-top: 0;
+  }
+
+  /* Тэги */
+  #tag-filters {
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 8px;
+    margin: 2px;
+    border-radius: 3px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 3px rgba(0,0,0,0.3);
+    background-color: #1e90ff;
+  }
+
+  /* Цвета тегов */
+  .tag-rus {
+    background-color: #1e90ff; /* синий */
+  }
+  .tag-death {
+    background-color: #1e90ff;
+  }
+  .tag-crash {
+    background-color: #1e90ff;
+  }
+  .tag-upset {
+    background-color: #1e90ff;
+  }
+  .tag-highlight {
+    background-color: #1e90ff;
+  }
+  .tag-turn1 {
+    background-color: #ff0000; /* красный */
+  }
+  .tag-turn2 {
+    background-color: #ff0000; /* красный */
+  }
+  .tag-name {
+    background-color: rgb(0, 153, 0);
+  }
+  .tag-vettel {
+    background-color: rgb(0, 153, 0);
+  }
+  .tag-hamilton {
+    background-color: rgb(0, 153, 0);
+  }
+  .tag-alonso {
+    background-color: rgb(0, 153, 0);
+  }
+  .tag-verstappen {
+    background-color: rgb(0, 153, 0);
+  }
+
+  /* Поисковая строка */
+  #search-container {
+    position: relative;
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+
+  #search-input {
+    width: calc(100% - 30px);
+    padding: 5px 10px;
+    font-family: 'Fira Meta Serif', serif;
+    font-size: 16px;
+  }
+
+  #clear-search {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  /* Объекты */
+  .object {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.4);
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+
+  .object h3 {
+    margin: 0 0 5px 0;
+  }
+
+  .object iframe {
+    width: 100%;
+    height: 200px;
+    border: none;
+  }
+
+  .annotations {
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="content">
+  <!-- Поисковая строка -->
+  <div id="search-container">
+    <input type="text" id="search-input" placeholder="Поиск по заголовкам..." />
+    <button id="clear-search" title="Стереть">&times;</button>
+  </div>
+
+  <!-- Теги фильтры -->
+  <div id="tag-filters">
+    <div class="tag" data-tag="#rus">#rus</div>
+    <div class="tag" data-tag="#death">#death</div>
+    <div class="tag" data-tag="#crash">#crash</div>
+    <div class="tag" data-tag="#upset">#upset</div>
+    <div class="tag" data-tag="#highlight">#highlight</div>
+    <div class="tag tag-turn1" data-tag="#turn1">#turn1</div>
+    <div class="tag tag-turn2" data-tag="#turn2">#turn2</div>
+    <div class="tag tag-name" data-tag="#vettel">#vettel</div>
+    <div class="tag tag-name" data-tag="#hamilton">#hamilton</div>
+    <div class="tag tag-name" data-tag="#alonso">#alonso</div>
+    <div class="tag tag-name" data-tag="#verstappen">#verstappen</div>
+  </div>
+
+  <!-- Категории -->
+  
+  <!-- 1-я категория: Современная история -->
+  <section id="category-1">
+    <h2>Современная история: гонки</h2>
+    <div class="objects-list">
+      <!-- Объекты добавлять сюда -->
+    </div>
+  </section>
+  <!-- 2-я категория: Лучшие моменты -->
+  <section id="category-2">
+    <h2>Лучшие моменты</h2>
+    <div class="objects-list"></div>
+  </section>
+  <!-- 3-я категория: Инциденты -->
+  <section id="category-3">
+    <h2>Инциденты</h2>
+    <div class="objects-list"></div>
+  </section>
+  <!-- 4-я категория: Визуал в симуляторе -->
+  <section id="category-4">
+    <h2>Визуал в симуляторе</h2>
+    <div class="objects-list"></div>
+  </section>
+</div>
+
+<script>
+  // Массив объектов для каждой категории
+  const data = {
+    "Современная история: гонки": [
+      {
+        title: "Гонка 2023 - Эпический финал",
+        url: "https://youtu.be/figqLd4y93c?si=cUUh37R_m1XIFoBV",
+        tags: ["#rus", "#highlight", "#turn1"],
+        annotation: "Финальный обгон на последней итерации."
+      },
+      {
+        title: "История побежд с последних лет",
+        url: "https://www.youtube.com/embed/placeholder2",
+        tags: ["#crash", "#upset"],
+        annotation: "Крупные инциденты на последних гонках."
+      }
+    ],
+    "Лучшие моменты": [
+      {
+        title: "Лучшие обгоны сезона",
+        url: "https://www.youtube.com/embed/placeholder3",
+        tags: ["#highlight", "#turn2"],
+        annotation: "Самые захватывающие обгоны."
+      }
+    ],
+    "инциденты": [
+      {
+        title: "Крупные аварии",
+        url: "https://www.youtube.com/embed/placeholder4",
+        tags: ["#crash", "#death"],
+        annotation: "Самые опасные моменты гонок."
+      }
+    ],
+    "Визуал в симуляторе": [
+      {
+        title: "Трасса Монца в виртуальной реальности",
+        url: "https://www.youtube.com/embed/placeholder5",
+        tags: ["#rus", "#highlight"],
+        annotation: "Демонстрация трассы в симуляторе."
+      }
+    ]
+  };
+
+  const tagColors = {
+    "#rus": "tag-rus",
+    "#death": "tag-death",
+    "#crash": "tag-crash",
+    "#upset": "tag-upset",
+    "#highlight": "tag-highlight",
+    "#turn1": "tag-turn1",
+    "#turn2": "tag-turn2",
+    "#vettel": "tag-vettel",
+    "#verstappen": "tag-verstappen",
+    "#alonso": "tag-alonso",
+    "#hamilton": "tag-hamilton",
+  };
+
+  // Получение элементов
+  const categories = document.querySelectorAll('section');
+  const tagContainer = document.getElementById('tag-filters');
+  const searchInput = document.getElementById('search-input');
+  const clearBtn = document.getElementById('clear-search');
+
+  // Фильтрация по тегам
+  const activeTags = new Set();
+
+  // Инициализация объектов
+  function init() {
+    for (const category of Object.keys(data)) {
+      const listContainer = document.querySelector(`#category-${Object.keys(data).indexOf(category)+1} .objects-list`);
+      data[category].forEach((obj, index) => {
+        const objDiv = document.createElement('div');
+        objDiv.className = 'object';
+        objDiv.dataset.tags = JSON.stringify(obj.tags);
+        objDiv.dataset.title = obj.title.toLowerCase();
+
+        // Заголовок
+        const h3 = document.createElement('h3');
+        h3.textContent = obj.title;
+        objDiv.appendChild(h3);
+
+        // Видео
+        const iframe = document.createElement('iframe');
+        iframe.src = obj.url;
+        iframe.allowFullscreen = true;
+        objDiv.appendChild(iframe);
+
+        // Аннотация
+        const annotationDiv = document.createElement('div');
+        annotationDiv.className = 'annotations';
+        annotationDiv.textContent = obj.annotation;
+        objDiv.appendChild(annotationDiv);
+
+        // Теги объекта
+        const tagsDiv = document.createElement('div');
+        for (const tag of obj.tags) {
+          const span = document.createElement('span');
+          span.className = 'tag ' + tagColors[tag];
+          span.textContent = tag;
+          tagsDiv.appendChild(span);
+        }
+        objDiv.appendChild(tagsDiv);
+
+        listContainer.appendChild(objDiv);
+      });
+    }
+  }
+
+  // Обработка кликов по тегам
+  tagContainer.addEventListener('click', (e) => {
+    if (e.target.classList.contains('tag')) {
+      const tag = e.target.dataset.tag;
+      if (activeTags.has(tag)) {
+        activeTags.delete(tag);
+        e.target.style.opacity = 1;
+      } else {
+        activeTags.add(tag);
+        e.target.style.opacity = 0.5;
+      }
+      filterObjects();
+    }
+  });
+
+  // Фильтрация объектов по тегам и поиску
+  function filterObjects() {
+    const searchText = searchInput.value.toLowerCase();
+    document.querySelectorAll('.object').forEach(obj => {
+      const title = obj.dataset.title;
+      const objTags = JSON.parse(obj.dataset.tags);
+      
+      // Проверка по тегам
+      let show = true;
+      if (activeTags.size > 0) {
+        show = [...activeTags].every(tag => objTags.includes(tag));
+      }
+      
+      // Проверка по поиску
+      if (searchText && !title.includes(searchText)) {
+        show = false;
+      }
+      
+      obj.style.display = show ? 'block' : 'none';
+    });
+  }
+
+  // Обработка поиска
+  searchInput.addEventListener('input', () => {
+    filterObjects();
+  });
+
+  // Очистка поиска
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    filterObjects();
+  });
+
+  // Инициализация
+  init();
+
+</script>
+</body>
+</html>
